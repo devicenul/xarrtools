@@ -10,8 +10,9 @@ def test_dockerfile_sanity():
     content = dockerfile_path.read_text(encoding="utf-8")
 
     # Multi-stage frontend build
-    assert "FROM node:20-alpine" in content
+    assert "FROM node:24-alpine" in content
     assert "npm run build" in content
+    assert "--root-user-action=ignore" in content
 
     # Python base and non-root user
     assert "FROM python:3.12-slim" in content

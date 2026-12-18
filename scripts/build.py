@@ -61,10 +61,13 @@ def pyinstaller_args(settings: Dict[str, Any], dist_exists: Optional[bool] = Non
     args = [
         "--onefile",
         "--name", "xarrtools",
-        f"--icon={settings['icon']}",
         "--collect-submodules", "webview",
         "--add-data", f"{TEMPLATES}{settings['separator']}xarrtools/web/templates"
     ]
+    icon = settings.get("icon")
+    # PyInstaller only supports --icon on Windows (.ico) and macOS (.icns); omit .png on Linux
+    if icon and not str(icon).endswith(".png"):
+        args.insert(3, f"--icon={icon}")
     has_dist = dist_exists if dist_exists is not None else settings.get("dist_exists", False)
     if has_dist:
         args += ["--add-data", f"src/xarrtools/web/static/dist{settings['separator']}xarrtools/web/static/dist"]

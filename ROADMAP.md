@@ -65,7 +65,7 @@ This document tracks planned future functionality, architectural changes, and us
   - Stamped versioning module (`core/version.py`) baked into frozen binaries and Docker containers, surfaced on Settings → System and `/api/health`.
 
 ### ✓ Dockerization for NAS/Server Hosting
-- Multi-stage `Dockerfile` with `node:20-alpine` building the TypeScript frontend assets and `python:3.12-slim` providing a secure, musl-free, lightweight runtime.
+- Multi-stage `Dockerfile` with `node:24-alpine` building the TypeScript frontend assets and `python:3.12-slim` providing a secure, musl-free, lightweight runtime.
 - Runs as an unprivileged, non-root system user (`appuser`, UID/GID 1000) with `/config` volume mapping holding `xarrtools.db`, `.env` overrides, and cached posters/logs.
 - Headless execution with `--server --no-browser` and binding to `0.0.0.0:5000` configurable via `XARRTOOLS_HOST` and `XARRTOOLS_PORT`.
 - Container healthchecks via unauthenticated `GET /api/health` performing a database query probe without exposing credentials or internal paths.

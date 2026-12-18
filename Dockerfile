@@ -1,5 +1,5 @@
 # Stage 1: Build TypeScript frontend
-FROM node:20-alpine AS frontend-builder
+FROM node:24-alpine AS frontend-builder
 WORKDIR /build/src/xarrtools/web
 COPY src/xarrtools/web/package.json src/xarrtools/web/package-lock.json src/xarrtools/web/tsconfig.json ./
 RUN npm ci
@@ -19,7 +19,7 @@ RUN groupadd -g 1000 appuser && \
 # Install runtime dependencies from pyproject.toml
 COPY pyproject.toml README.md MANIFEST.in ./
 RUN python3 -c "import tomllib; c = tomllib.load(open('pyproject.toml', 'rb')); open('/tmp/requirements.txt', 'w').write('\n'.join(c['project']['dependencies']))" && \
-    pip install --no-cache-dir -r /tmp/requirements.txt && \
+    pip install --no-cache-dir --root-user-action=ignore -r /tmp/requirements.txt && \
     rm /tmp/requirements.txt
 
 # Copy application files and compiled frontend assets
@@ -27,7 +27,7 @@ COPY src/ ./src/
 COPY --from=frontend-builder /build/src/xarrtools/web/static/dist ./src/xarrtools/web/static/dist
 
 # Install application package
-RUN pip install --no-cache-dir --no-deps .
+RUN pip install --no-cache-dir --root-user-action=ignore --no-deps .
 
 # Ensure permissions
 RUN chown -R appuser:appuser /app

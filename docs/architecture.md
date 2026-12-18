@@ -165,7 +165,7 @@ Node-based test suites exercise compiled modules: `tests/test_frontend_filters.p
 ## Container Architecture & Deployment (`Dockerfile`, `docker-compose.yml`)
 
 - **Multi-stage build**:
-  - Stage 1 (`node:20-alpine`): installs frontend dependencies (`npm ci`) and compiles TypeScript sources (`npm run build`) into `src/xarrtools/web/static/dist/`.
+  - Stage 1 (`node:24-alpine`): installs frontend dependencies (`npm ci`) and compiles TypeScript sources (`npm run build`) into `src/xarrtools/web/static/dist/`.
   - Stage 2 (`python:3.12-slim`): installs runtime dependencies from `pyproject.toml` (excluding GUI libraries), copies application modules (`src/xarrtools/`), and imports compiled frontend assets from Stage 1.
 - **Config directory isolation**:
   - Uses `XARRTOOLS_CONFIG_DIR=/config` mapped as a persistent volume.

@@ -26,12 +26,17 @@ def test_icons_exist_for_every_platform():
 def test_pyinstaller_args_and_workpath():
     args = build.pyinstaller_args(build.build_settings("linux", cache_dir="/cache/x"))
     assert args[0] == "--onefile" and args[-1] == "src/xarrtools/main.py"
+    assert not any(arg.startswith("--icon=") for arg in args)
     assert "--collect-submodules" in args
     assert "webview" in args
     assert "src/xarrtools/web/templates:xarrtools/web/templates" in args
     assert args[args.index("--workpath") + 1] == str(Path("/cache/x") / "pyinstaller-build")
     assert "--workpath" not in build.pyinstaller_args(build.build_settings("linux"))
-    assert "src/xarrtools/web/templates;xarrtools/web/templates" in build.pyinstaller_args(build.build_settings("win32"))
+    win_args = build.pyinstaller_args(build.build_settings("win32"))
+    assert "src/xarrtools/web/templates;xarrtools/web/templates" in win_args
+    assert any(arg == "--icon=src/xarrtools/web/templates/favicon.ico" for arg in win_args)
+    mac_args = build.pyinstaller_args(build.build_settings("darwin"))
+    assert any(arg == "--icon=src/xarrtools/web/templates/favicon.icns" for arg in mac_args)
 
 
 def test_stamp_version(tmp_path):

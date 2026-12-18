@@ -105,7 +105,7 @@ Open your browser to `http://<your-server-ip>:5000`.
 
 If you want to run directly from the repository:
 
-1. **Prerequisites**: Python 3.10+ (or 3.12) and Node.js 20+.
+1. **Prerequisites**: Python 3.10+ (or 3.12) and Node.js 24+.
 2. **Initialize the environment**:
    - **Linux / macOS**: `./scripts/init.sh`
    - **Windows (Command Prompt)**: `scripts\init.bat`
